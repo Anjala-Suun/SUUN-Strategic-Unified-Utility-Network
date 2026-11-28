@@ -24,7 +24,7 @@ body {
   border-top: 8px solid #6E6236;
   border-right: 12px solid #6E6236;
   border-bottom: 10px solid #6E6236;
-  border-left: 28px solid #6E6236;
+  border-left: clamp(16px, 6vw, 84px) solid #6E6236;
 }
 
 body::before,
@@ -34,7 +34,7 @@ body::after {
   top: 8px;
   right: 12px;
   bottom: 10px;
-  left: 28px;
+  left: clamp(16px, 6vw, 84px);
   pointer-events: none;
 }
 

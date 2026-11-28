@@ -4,4 +4,6 @@ export const CACHE_SECONDS = {
   org: 60 * 60 * 6,
   roster: 60 * 60 * 6,
   reference: 60 * 60 * 24,
+  /** Ship specs and item catalogs change on a patch cycle. */
+  catalog: 60 * 60 * 12,
 } as const

@@ -8,6 +8,7 @@ export const NAV_ITEMS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About/Lore" },
   { href: "/roster", label: "Roster" },
+  { href: "/ships", label: "Ships" },
   { href: "/operations", label: "Operations" },
   { href: "/mining", label: "Mining Tracker" },
   { href: "/media", label: "Media" },

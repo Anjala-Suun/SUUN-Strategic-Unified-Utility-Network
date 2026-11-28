@@ -10,6 +10,7 @@ const SHORT_LABEL: Record<string, string> = {
   "/": "Home",
   "/about": "About",
   "/roster": "Roster",
+  "/ships": "Ships",
   "/operations": "Operations",
   "/mining": "Mining",
   "/media": "Media",

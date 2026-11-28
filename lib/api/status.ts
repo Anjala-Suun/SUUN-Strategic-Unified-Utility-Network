@@ -1,11 +1,11 @@
 import "server-only"
 
 import { errorText, MissingApiKeyError } from "@/lib/api/http"
-import { probeMotherlode } from "@/lib/api/motherlode"
+import { probeMotherlode, probeMotherlodeMining } from "@/lib/api/motherlode"
 import { probeStarCitizen } from "@/lib/api/starcitizen"
-import { probeStarvein } from "@/lib/api/starvein"
+import { probeStarvein, probeStarveinOres } from "@/lib/api/starvein"
 import { probeUex } from "@/lib/api/uex"
-import { probeWiki } from "@/lib/api/wiki"
+import { probeWiki, probeWikiVehicles } from "@/lib/api/wiki"
 
 export type SourceState = "ok" | "missing_key" | "error"
 
@@ -60,6 +60,27 @@ const SOURCES: {
     endpoint: "GET /api/game-versions/default",
     requiresKey: null,
     run: probeWiki,
+  },
+  {
+    id: "wiki-vehicles",
+    name: "Star Citizen Wiki vehicles",
+    endpoint: "GET /api/vehicles/misc-prospector",
+    requiresKey: null,
+    run: probeWikiVehicles,
+  },
+  {
+    id: "motherlode-mining",
+    name: "Motherlode mining catalog",
+    endpoint: "GET /api/public/v1/mining-lasers",
+    requiresKey: "MOTHERLODE_API_KEY",
+    run: probeMotherlodeMining,
+  },
+  {
+    id: "starvein-ores",
+    name: "STARVEIN ores",
+    endpoint: "GET /api/v1/ores",
+    requiresKey: "STARVEIN_API_KEY",
+    run: probeStarveinOres,
   },
 ]
 

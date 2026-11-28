@@ -62,6 +62,7 @@ html[data-nav-open] {
   position: sticky;
   top: 0;
   z-index: 50;
+  isolation: isolate;
   border-bottom: 1px solid var(--color-header-border);
   box-shadow: var(--shadow-header);
 }
@@ -70,13 +71,15 @@ html[data-nav-open] {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
+  pointer-events: none;
   background: var(--color-header-bg);
   backdrop-filter: blur(10px);
 }
 
 .nav {
   position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -196,7 +199,10 @@ html[data-nav-open] {
   justify-content: flex-start;
   gap: 0.2rem;
   position: fixed;
-  inset: var(--header-h) 0 0 0;
+  top: var(--site-header-offset, var(--header-h));
+  right: 0;
+  bottom: 0;
+  left: 0;
   background: var(--color-sheet);
   padding: var(--space-6) 1.4rem var(--space-7);
   z-index: 60;
@@ -262,6 +268,7 @@ html[data-nav-open] {
   inset: 0;
   overflow: hidden;
   contain: paint;
+  pointer-events: none;
   background: var(--color-fg);
 }
 
@@ -270,6 +277,7 @@ html[data-nav-open] {
   object-position: 38% 50%;
   filter: var(--plate-photo-filter);
   animation: drift var(--duration-drift) ease-in-out infinite alternate;
+  pointer-events: none;
   z-index: 0;
 }
 

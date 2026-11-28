@@ -31,13 +31,19 @@ export function SiteNav({ cta }: { cta: ReactNode }) {
   useLayoutEffect(() => {
     const header = document.querySelector<HTMLElement>(".site-header")
     if (!header) return
+    // The open menu is position:fixed, so this measurement is not an input to
+    // the header's own height. Writing it back into --header-h grows the nav
+    // forever, because the nav's min-height is that variable.
     const sync = () => {
-      document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`)
+      document.documentElement.style.setProperty("--site-header-offset", `${header.offsetHeight}px`)
     }
     sync()
     const observer = new ResizeObserver(sync)
     observer.observe(header)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      document.documentElement.style.removeProperty("--site-header-offset")
+    }
   }, [])
 
   useEffect(() => {

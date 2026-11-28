@@ -1,0 +1,12 @@
+title = "SUUN secret scan"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Examples and docs that name variables but do not contain live secrets."
+paths = [
+  '''(^|/)\.env\.example$''',
+  '''(^|/)SECURITY\.md$''',
+  '''(^|/)README\.md$''',
+]

@@ -33,6 +33,7 @@ export const metadata: Metadata = {
   },
   description:
     "A Christian faith-based freelance industrial crew for mining, salvage, cargo, recovery, and repair. RSI org SBIND.",
+  robots: "index, follow, noai, noimageai",
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

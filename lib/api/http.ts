@@ -1,5 +1,7 @@
 import "server-only"
 
+import { sanitizeUpstreamMessage } from "@/lib/security/errors"
+
 export class MissingApiKeyError extends Error {
   readonly envName: string
 
@@ -28,7 +30,7 @@ export async function readJson(response: Response): Promise<unknown> {
 
 export function errorText(error: unknown): string {
   if (error instanceof MissingApiKeyError) return `${error.envName} is not set`
-  if (error instanceof Error && error.message) return error.message.slice(0, 180)
+  if (error instanceof Error && error.message) return sanitizeUpstreamMessage(error.message)
   return "Request failed"
 }
 

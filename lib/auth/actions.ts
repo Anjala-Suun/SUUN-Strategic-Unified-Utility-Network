@@ -1,5 +1,7 @@
 "use server"
 
+import "server-only"
+
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
@@ -41,7 +43,8 @@ export async function sendMagicLink(formData: FormData) {
   })
 
   if (error) {
-    console.error("Magic link request failed", error.message)
+    const code = "code" in error && typeof error.code === "string" ? error.code : "unknown"
+    console.error("Magic link request failed", code)
     redirect("/sign-in?error=The%20sign-in%20email%20could%20not%20be%20sent.%20Try%20again%20in%20a%20minute.")
   }
 

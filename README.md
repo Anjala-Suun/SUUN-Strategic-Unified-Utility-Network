@@ -72,7 +72,7 @@ The default email link returns to `/auth/callback` with a `code`, which this app
 <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email">Sign in</a>
 ```
 
-New addresses can create an account. When the member list should be closed, turn off public sign-ups in the Supabase Auth settings. This phase does not add profiles, roles, or row-level security.
+New addresses can create an account. When the member list should be closed, turn off public sign-ups in the Supabase Auth settings. Profiles are not built yet. Row level security is required for every table: apply `supabase/migrations/20261128053000_enable_rls.sql` before adding one. See `SECURITY.md`.
 
 ### Star Citizen API quota
 

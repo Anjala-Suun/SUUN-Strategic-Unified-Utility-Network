@@ -14,7 +14,7 @@ export async function probeUex(): Promise<string> {
   })
   const record = payload && typeof payload === "object" ? (payload as Record<string, unknown>) : {}
   if (record.status && record.status !== "ok") {
-    throw new Error(`UEX status ${String(record.status)}`)
+    throw new Error("HTTP 502")
   }
   const count = Array.isArray(record.data) ? record.data.length : null
   return count === null ? "Star systems catalog responded." : `Star systems catalog responded (${count}).`

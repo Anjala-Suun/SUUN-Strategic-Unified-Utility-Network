@@ -1,0 +1,72 @@
+/*
+  Strategic Unified Utility Network — design tokens
+
+  This is the only file a designer needs to restyle the site.
+  Components use these variables. They do not hard-code a palette.
+
+  Fonts are loaded in app/layout.tsx with next/font and published as:
+    --font-body
+    --font-display
+    --font-mono-face
+  Change the families there, then adjust the stacks below if the
+  fallbacks should change too.
+
+  The placeholder theme is a neutral dark space palette with one
+  warm accent, sampled from the sun in the current RSI mark.
+*/
+
+@theme inline {
+  --font-sans: var(--font-body), "Segoe UI", sans-serif;
+  --font-heading: var(--font-display), var(--font-body), "Arial Narrow", sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+  --color-status-ok: var(--status-ok);
+  --color-status-missing: var(--status-missing);
+  --color-status-error: var(--status-error);
+}
+
+:root {
+  --font-body-stack: var(--font-body), "Segoe UI", sans-serif;
+  --font-display-stack: var(--font-display), "Arial Narrow", sans-serif;
+  --font-mono-stack: var(--font-mono-face), ui-monospace, monospace;
+
+  --background: oklch(0.145 0.012 260);
+  --foreground: oklch(0.94 0.012 95);
+  --card: oklch(0.185 0.014 260);
+  --card-foreground: oklch(0.94 0.012 95);
+  --popover: oklch(0.185 0.014 260);
+  --popover-foreground: oklch(0.94 0.012 95);
+  --primary: oklch(0.84 0.11 92);
+  --primary-foreground: oklch(0.22 0.03 85);
+  --secondary: oklch(0.24 0.014 260);
+  --secondary-foreground: oklch(0.94 0.012 95);
+  --muted: oklch(0.22 0.012 260);
+  --muted-foreground: oklch(0.74 0.02 250);
+  --accent: oklch(0.28 0.018 255);
+  --accent-foreground: oklch(0.94 0.012 95);
+  --destructive: oklch(0.68 0.17 25);
+  --border: oklch(0.32 0.016 260);
+  --input: oklch(0.32 0.016 260);
+  --ring: oklch(0.78 0.1 92);
+  --chart-1: oklch(0.84 0.11 92);
+  --chart-2: oklch(0.74 0.02 250);
+  --chart-3: oklch(0.55 0.02 255);
+  --chart-4: oklch(0.4 0.02 260);
+  --chart-5: oklch(0.28 0.015 260);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.165 0.012 260);
+  --sidebar-foreground: oklch(0.94 0.012 95);
+  --sidebar-primary: oklch(0.84 0.11 92);
+  --sidebar-primary-foreground: oklch(0.22 0.03 85);
+  --sidebar-accent: oklch(0.24 0.014 260);
+  --sidebar-accent-foreground: oklch(0.94 0.012 95);
+  --sidebar-border: oklch(0.32 0.016 260);
+  --sidebar-ring: oklch(0.78 0.1 92);
+
+  --status-ok: oklch(0.78 0.13 155);
+  --status-missing: oklch(0.82 0.12 90);
+  --status-error: oklch(0.72 0.16 25);
+}
+
+html {
+  color-scheme: dark;
+}

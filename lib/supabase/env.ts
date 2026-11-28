@@ -1,4 +1,4 @@
-function isSupabaseSecretKey(key: string): boolean {
+export function isSupabaseSecretKey(key: string): boolean {
   if (key.startsWith("sb_secret_")) return true
   const segment = key.split(".")[1]
   if (!segment) return false

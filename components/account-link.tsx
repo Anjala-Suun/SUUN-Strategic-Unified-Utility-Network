@@ -13,11 +13,11 @@ export async function AccountLink() {
 
   const supabase = await createClient()
   const { data } = await supabase.auth.getClaims()
-  const email = typeof data?.claims.email === "string" ? data.claims.email : null
+  const signedIn = typeof data?.claims.sub === "string"
 
   return (
-    <Link className="cta" href={email ? "/account" : "/sign-in"}>
-      {email ? "Account" : "Sign in"}
+    <Link className="cta" href={signedIn ? "/account" : "/sign-in"}>
+      {signedIn ? "Account" : "Sign in"}
     </Link>
   )
 }

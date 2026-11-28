@@ -735,6 +735,34 @@ html[data-nav-open] {
   overflow-wrap: anywhere;
 }
 
+.account-id {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.account-avatar {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--color-border-strong);
+}
+
+.verify-code {
+  font-family: var(--font-mono-face), ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.panel h2 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+
 .eyebrow {
   margin: 0;
   font-size: var(--text-xs);

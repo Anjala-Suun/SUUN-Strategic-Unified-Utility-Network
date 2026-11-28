@@ -30,7 +30,7 @@ export default function OperationsPage() {
         ))}
       </ul>
       <PhaseNote>
-        Sign-in is already wired with an email magic link. The member tools themselves are not built
+        Sign-in uses Discord. The member tools themselves are not built
         yet.{" "}
         <Link className="text-foreground underline-offset-4 hover:underline" href="/sign-in">
           Sign in

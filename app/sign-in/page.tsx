@@ -1,52 +1,39 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
 import { PageIntro } from "@/components/page-intro"
-import { sendMagicLink } from "@/lib/auth/actions"
+import { signInWithDiscord } from "@/lib/auth/actions"
 import { ORG_NAME } from "@/lib/org"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 
 export const metadata: Metadata = {
   title: "Sign in",
-  description: `Email magic-link sign-in for ${ORG_NAME}.`,
+  description: `Discord sign-in for ${ORG_NAME}.`,
+}
+
+const STATUS: Record<string, string> = {
+  config: "Sign-in is not configured yet. Add the Supabase URL and anon key.",
+  discord: "Discord did not start. Try again in a minute.",
+  callback: "That Discord sign-in could not be finished.",
+  session: "Sign in with Discord before linking an RSI handle.",
 }
 
 async function SignInPanel({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; sent?: string }>
+  searchParams: Promise<{ status?: string }>
 }) {
   const params = await searchParams
-  const error = params.error
-  const sent = params.sent === "1"
+  const message = params.status ? STATUS[params.status] : null
 
   return (
     <div className="form-narrow">
-      {sent ? (
-        <p className="alert" role="status">
-          Check that inbox for a sign-in link. It expires in about an hour, and you can request
-          another after a minute.
-        </p>
-      ) : null}
-      {error ? (
+      {message ? (
         <p className="alert alert-error" role="alert">
-          {error}
+          {message}
         </p>
       ) : null}
-      <form action={sendMagicLink} className="form-narrow">
-        <label className="field-label" htmlFor="email">
-          Email
-        </label>
-        <Input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          inputMode="email"
-          required
-          placeholder="you@example.com"
-        />
-        <Button type="submit">Email me a link</Button>
+      <form action={signInWithDiscord}>
+        <Button type="submit">Sign in with Discord</Button>
       </form>
     </div>
   )
@@ -57,11 +44,11 @@ export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
     <div className="page-shell">
       <PageIntro eyebrow="Members" title="Sign in">
         <p>
-          Members of {ORG_NAME} will use an email link. No password. The private tools behind this
-          door are still placeholders.
+          Members of {ORG_NAME} sign in with Discord. No password. After that, the account page can
+          link a public RSI handle.
         </p>
       </PageIntro>
-      <Suspense fallback={<p className="muted">Loading the form…</p>}>
+      <Suspense fallback={<p className="muted">Loading sign-in…</p>}>
         <SignInPanel searchParams={searchParams} />
       </Suspense>
     </div>

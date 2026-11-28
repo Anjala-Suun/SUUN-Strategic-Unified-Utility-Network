@@ -2,7 +2,7 @@
 
 Personal, non-commercial site for **Strategic Unified Utility Network**, RSI organization [SBIND](https://robertsspaceindustries.com/orgs/SBIND). It is a small Christian faith-based freelance industrial org (mining, salvage, cargo, and repairs).
 
-This repository is the Phase 1 foundation: a Next.js app ready for Vercel Hobby, with Supabase magic-link sign-in and server-only clients for the game-data APIs. Public org pages, the member area, and the mining tracker are placeholders.
+This repository is the Phase 1 foundation: a Next.js app ready for Vercel Hobby, with Discord sign-in through Supabase and server-only clients for the game-data APIs. Public org pages, the member area, and the mining tracker are placeholders.
 
 Unofficial fan site. Not affiliated with Cloud Imperium Games.
 
@@ -12,7 +12,7 @@ Unofficial fan site. Not affiliated with Cloud Imperium Games.
 - Home page that reads `GET /v2/organizations/SBIND` (name, logo, member count, headline)
 - Roster page that reads `GET /v2/organizations/SBIND/members` (handle, display, rank, avatar)
 - `/status`, which probes a cheap endpoint on each API from the server
-- Email magic-link sign-in (`/sign-in`, `/auth/callback`, `/auth/confirm`, `/account`)
+- Discord sign-in and RSI handle linking (`/sign-in`, `/auth/callback`, `/account`)
 - Design tokens in [`app/theme.css`](app/theme.css)
 
 Later phases will fill in lore, member operations (sign-ups, crew tracking, payout splits, an aUEC ledger), the personal mining tracker, and media from YouTube `@anjalasuun4138`.
@@ -57,22 +57,14 @@ Do not commit `.env.local`. Do not put a Supabase service-role or secret key in 
 
 ### Supabase auth
 
-Email magic links are enabled by default. In the Supabase dashboard, open **Authentication → URL Configuration** and set:
+Sign-in is Discord OAuth. In the Supabase dashboard, enable the Discord provider and set **Authentication → URL Configuration**:
 
-- Site URL: `http://localhost:3847` locally, and the production URL once you have one
+- Site URL: `https://suun-org.vercel.app`
 - Redirect URLs:
+  - `https://suun-org.vercel.app/auth/callback`
   - `http://localhost:3847/auth/callback`
-  - `http://localhost:3847/auth/confirm`
-  - `https://YOUR_DOMAIN/auth/callback`
-  - `https://YOUR_DOMAIN/auth/confirm`
 
-The default email link returns to `/auth/callback` with a `code`, which this app exchanges for a session. If that fails with a missing code verifier, switch the Magic Link email template to the token-hash form and point it at `/auth/confirm`:
-
-```html
-<a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email">Sign in</a>
-```
-
-New addresses can create an account. When the member list should be closed, turn off public sign-ups in the Supabase Auth settings. Profiles are not built yet. Row level security is required for every table: apply `supabase/migrations/20261128053000_enable_rls.sql` before adding one. See `SECURITY.md`.
+The Discord app's OAuth redirect is `https://iyitlxmuonohfplaolem.supabase.co/auth/v1/callback`. `/auth/callback` exchanges the code for a session. Apply `supabase/migrations/20261128083000_profiles_discord_rsi.sql` before expecting a profile row. `rsi_verified` is set only by `confirm_rsi_verification`, which the server calls with `SUPABASE_SERVICE_ROLE_KEY` after the public RSI bio contains the code. See `SECURITY.md`.
 
 ### Star Citizen API quota
 
@@ -96,7 +88,7 @@ A missing key skips the request. `/status` is the place to see OK, missing key, 
 2. Use Node.js 22 or 24. The `engines` field asks for 22 or newer.
 3. Add every variable from `.env.example` under Project Settings → Environment Variables, for Production (and Preview, if you want preview sign-in). Set them before the first production deploy so the build can see `NEXT_PUBLIC_` values.
 4. Deploy. Hobby includes Fluid Compute and is enough for this site. No database, cron, or extra service is required in Phase 1.
-5. After the deployment has a URL, add that origin’s `/auth/callback` and `/auth/confirm` paths to the Supabase redirect allow list, and set the Site URL.
+5. After the deployment has a URL, add that origin’s `/auth/callback` path to the Supabase redirect allow list, and set the Site URL.
 
 Palette and fonts are in [`app/theme.css`](app/theme.css). Font files are loaded in `app/layout.tsx`.
 

@@ -4,6 +4,7 @@ import { CACHE_SECONDS } from "@/lib/api/cache"
 import { cachedJson, requireEnv } from "@/lib/api/http"
 import { parseMembers, parseMemberTotal, parseOrganization, type OrgMember, type OrgProfile } from "@/lib/api/parse"
 import { starCitizenUrl } from "@/lib/api/sc-url"
+import { readCitizenProfile, type CitizenProfile } from "@/lib/auth/rsi"
 import { ORG_SID } from "@/lib/org"
 
 const PAGE_SIZE = 32
@@ -59,6 +60,16 @@ export async function getRoster(): Promise<Roster> {
 
   if (total !== null && members.length >= total) truncated = false
   return { members, total, truncated }
+}
+
+export async function getCitizen(handle: string): Promise<CitizenProfile> {
+  const key = requireEnv("SC_API_KEY")
+  const response = await fetch(starCitizenUrl(`/v2/user/${encodeURIComponent(handle)}`), {
+    headers: { Accept: "application/json", "x-api-key": key },
+    cache: "no-store",
+  })
+  if (!response.ok) throw new Error(`HTTP ${response.status}`)
+  return readCitizenProfile(await response.json())
 }
 
 export async function probeStarCitizen(): Promise<string> {

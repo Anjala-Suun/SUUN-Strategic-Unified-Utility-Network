@@ -24,7 +24,11 @@ function contentSecurityPolicy(): string {
     // Next.js sends the page payload in inline scripts, and the theme boot
     // script is inline so the first paint matches the saved theme.
     // script-src-attr blocks inline event handlers anyway.
-    "script-src 'self' 'unsafe-inline'",
+    // React dev mode requires 'unsafe-eval' for callstack reconstruction;
+    // production stays strict without it.
+    process.env.NODE_ENV === "development"
+      ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+      : "script-src 'self' 'unsafe-inline'",
     "script-src-attr 'none'",
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self'",

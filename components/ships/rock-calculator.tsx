@@ -104,11 +104,11 @@ export function RockCalculator({
               Resistance (%)
               <input inputMode="decimal" value={resistance} onChange={(event) => setResistance(event.target.value)} />
             </label>
-            <label className="ship-field">
+            <label className="ship-field ship-field-wide">
               Instability (optional, %)
               <input inputMode="decimal" value={instability} onChange={(event) => setInstability(event.target.value)} />
             </label>
-            <label className="ship-field">
+            <label className="ship-field ship-field-wide">
               Laser head
               <select
                 value={headId}
@@ -125,7 +125,7 @@ export function RockCalculator({
               </select>
             </label>
             {presets.length ? (
-              <label className="ship-field">
+              <label className="ship-field ship-field-wide">
                 Rock preset
                 <select
                   defaultValue=""

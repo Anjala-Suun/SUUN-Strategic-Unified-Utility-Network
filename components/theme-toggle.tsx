@@ -4,11 +4,11 @@ import { useLayoutEffect, useState } from "react"
 import { THEME_STORAGE_KEY } from "@/lib/theme"
 
 function readTheme(): "light" | "dark" {
-  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light"
+  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark"
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<"light" | "dark">("light")
+  const [theme, setTheme] = useState<"light" | "dark">("dark")
 
   useLayoutEffect(() => {
     setTheme(readTheme())

@@ -23,7 +23,7 @@ export default async function ShipsPage() {
         {cards.map((ship) => (
           <li key={ship.slug}>
             <Link className="panel ship-card" href={`/ships/${ship.slug}`}>
-              <MediaThumb src={ship.image} alt="" kind="ship" />
+              <MediaThumb src={ship.image} alt={ship.name} kind="ship" />
               <p className={ship.concept ? "ship-badge ship-badge-concept" : "ship-badge"}>
                 {ship.concept ? "Concept" : "Flyable"}
               </p>

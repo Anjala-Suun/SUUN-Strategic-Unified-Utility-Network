@@ -5,6 +5,35 @@ import { cachedJson, requireEnv } from "@/lib/api/http"
 
 const BASE = "https://api.uexcorp.uk/2.0"
 
+async function uexJson(path: string): Promise<unknown> {
+  const token = requireEnv("UEX_API_TOKEN")
+  return cachedJson({
+    url: `${BASE}${path}`,
+    revalidate: CACHE_SECONDS.catalog,
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+  })
+}
+
+export async function getUexCommodities(): Promise<unknown> {
+  return uexJson("/commodities")
+}
+
+export async function getUexPlanets(): Promise<unknown> {
+  return uexJson("/planets")
+}
+
+export async function getUexMoons(): Promise<unknown> {
+  return uexJson("/moons")
+}
+
+export async function getUexOrbits(): Promise<unknown> {
+  return uexJson("/orbits")
+}
+
+export async function getUexStarSystems(): Promise<unknown> {
+  return uexJson("/star_systems")
+}
+
 export async function probeUex(): Promise<string> {
   const token = requireEnv("UEX_API_TOKEN")
   const payload = await cachedJson({

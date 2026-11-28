@@ -149,7 +149,7 @@ export function RockCalculator({
           {presetNote ? <p className="muted">{presetNote}</p> : null}
           {head ? (
             <figure className="gear-preview">
-              <MediaThumb src={head.image} alt="" kind="laser" />
+              <MediaThumb src={head.image} alt={head.name} kind="laser" />
               <figcaption>
                 {head.name}
                 <span className="chip">{head.maxPower.toLocaleString("en-US")} power</span>
@@ -174,7 +174,7 @@ export function RockCalculator({
                       disabled={!checked && moduleIds.length >= slots}
                       onChange={() => toggleModule(item.id)}
                     />
-                    <MediaThumb src={item.image} alt="" kind="module" />
+                    <MediaThumb src={item.image} alt={item.name} kind="module" />
                     <span className="module-copy">
                       <strong>{item.name}</strong>
                       <span className="chips">
@@ -214,7 +214,7 @@ export function RockCalculator({
               <li key={item.id}>
                 <label className={gadgetId === item.id ? "module-card is-on" : "module-card"}>
                   <input type="radio" name="gadget" checked={gadgetId === item.id} onChange={() => setGadgetId(item.id)} />
-                  <MediaThumb src={item.image} alt="" kind="gadget" />
+                  <MediaThumb src={item.image} alt={item.name} kind="gadget" />
                   <span className="module-copy">
                     <strong>{item.name}</strong>
                     <span className="chips">

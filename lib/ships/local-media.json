@@ -1,0 +1,112 @@
+{
+  "ships": {
+    "vulture": {
+      "src": "/ships/vulture.webp",
+      "alt": "Drake Vulture in a debris field",
+      "credit": "Star Citizen Wiki / starcitizen.tools",
+      "sourceUrl": "https://starcitizen.tools/Vulture"
+    },
+    "prospector": {
+      "src": "/ships/prospector.webp",
+      "alt": "MISC Prospector on the surface with its mining laser deployed",
+      "credit": "Star Citizen Wiki",
+      "sourceUrl": "https://star-citizen.wiki/Prospector"
+    },
+    "raft": {
+      "src": "/ships/raft.webp",
+      "alt": "Argo RAFT flying over Lorville",
+      "credit": "starcitizen.tools",
+      "sourceUrl": "https://starcitizen.tools/RAFT"
+    },
+    "srv": {
+      "src": "/ships/srv.webp",
+      "alt": "Argo SRV towing a Cutlass",
+      "credit": "Star Citizen Wiki",
+      "sourceUrl": "https://star-citizen.wiki/SRV"
+    },
+    "arrastra": {
+      "src": "/ships/arrastra.webp",
+      "alt": "RSI Arrastra concept art, flying through rock columns",
+      "credit": "starcitizen.tools, RSI concept art",
+      "sourceUrl": "https://starcitizen.tools/Arrastra"
+    },
+    "vulcan": {
+      "src": "/ships/vulcan.webp",
+      "alt": "Aegis Vulcan concept art repairing an Eclipse with drones",
+      "credit": "starcitizen.tools, RSI concept art",
+      "sourceUrl": "https://starcitizen.tools/Vulcan"
+    }
+  },
+  "gear": {
+    "helix ii mining laser": "/gear/helix-ii-mining-laser.webp",
+    "helix i mining laser": "/gear/helix-i-mining-laser.webp",
+    "hofstede-s1 mining laser": "/gear/hofstede-s1-mining-laser.webp",
+    "hofstede-s2 mining laser": "/gear/hofstede-s2-mining-laser.webp",
+    "impact ii mining laser": "/gear/impact-ii-mining-laser.webp",
+    "impact i mining laser": "/gear/impact-i-mining-laser.webp",
+    "klein-s1 mining laser": "/gear/klein-s1-mining-laser.webp",
+    "klein-s2 mining laser": "/gear/klein-s2-mining-laser.webp",
+    "lancet mh1 mining laser": "/gear/lancet-mh1-mining-laser.webp",
+    "lancet mh2 mining laser": "/gear/lancet-mh2-mining-laser.webp",
+    "brandt module": "/gear/brandt-module.webp",
+    "clearcut module": "/gear/clearcut-module.webp",
+    "fltr-l module": "/gear/fltr-l-module.webp",
+    "fltr module": "/gear/fltr-module.webp",
+    "fltr-xl module": "/gear/fltr-xl-module.webp",
+    "focus iii module": "/gear/focus-iii-module.webp",
+    "focus ii module": "/gear/focus-ii-module.webp",
+    "focus module": "/gear/focus-module.webp",
+    "forel module": "/gear/forel-module.webp",
+    "lifeline module": "/gear/lifeline-module.webp",
+    "optimum module": "/gear/optimum-module.webp",
+    "rieger-c2 module": "/gear/rieger-c2-module.webp",
+    "rieger-c3 module": "/gear/rieger-c3-module.webp",
+    "rieger module": "/gear/rieger-module.webp",
+    "rime module": "/gear/rime-module.webp",
+    "stampede module": "/gear/stampede-module.webp",
+    "surge module": "/gear/surge-module.webp",
+    "torpid module": "/gear/torpid-module.webp",
+    "torrent iii module": "/gear/torrent-iii-module.webp",
+    "torrent ii module": "/gear/torrent-ii-module.webp",
+    "torrent module": "/gear/torrent-module.webp",
+    "vaux-c2 module": "/gear/vaux-c2-module.webp",
+    "vaux-c3 module": "/gear/vaux-c3-module.webp",
+    "vaux module": "/gear/vaux-module.webp",
+    "xtr-l module": "/gear/xtr-l-module.webp",
+    "xtr module": "/gear/xtr-module.webp",
+    "xtr-xl module": "/gear/xtr-xl-module.webp",
+    "boremax": "/gear/boremax.webp",
+    "okunis": "/gear/okunis.webp",
+    "optimax": "/gear/optimax.webp",
+    "sabir": "/gear/sabir.webp",
+    "stalwart": "/gear/stalwart.webp",
+    "waveshift": "/gear/waveshift.webp"
+  },
+  "ores": {
+    "agricium": "/ores/agricium.webp",
+    "aluminum": "/ores/aluminum.webp",
+    "aphorite": "/ores/aphorite.webp",
+    "beradom": "/ores/beradom.webp",
+    "beryl": "/ores/beryl.webp",
+    "bexalite": "/ores/bexalite.webp",
+    "carinite": "/ores/carinite.webp",
+    "copper": "/ores/copper.webp",
+    "corundum": "/ores/corundum.webp",
+    "dolivine": "/ores/dolivine.webp",
+    "feynmaline": "/ores/feynmaline.webp",
+    "glacosite": "/ores/glacosite.webp",
+    "gold": "/ores/gold.webp",
+    "hadanite": "/ores/hadanite.webp",
+    "hephaestanite": "/ores/hephaestanite.webp",
+    "iron": "/ores/iron.webp",
+    "janalite": "/ores/janalite.webp",
+    "laranite": "/ores/laranite.webp",
+    "lindinium": "/ores/lindinium.webp",
+    "quantainium": "/ores/quantainium.webp",
+    "quartz": "/ores/quartz.webp",
+    "savrilium": "/ores/savrilium.webp",
+    "taranite": "/ores/taranite.webp",
+    "titanium": "/ores/titanium.webp",
+    "tungsten": "/ores/tungsten.webp"
+  }
+}

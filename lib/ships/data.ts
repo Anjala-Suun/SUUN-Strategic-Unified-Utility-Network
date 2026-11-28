@@ -10,6 +10,7 @@ import {
 } from "@/lib/api/wiki"
 import { ARRASTRA_NOTES, VULCAN_NOTES } from "@/lib/ships/brochure"
 import { HANGAR, hangarShip, type HangarSlug } from "@/lib/ships/hangar"
+import { gearArt, oreArt, shipArt } from "@/lib/ships/local-media"
 import type { CatalogItem, RockPreset } from "@/lib/ships/types"
 
 export type { CatalogItem, RockPreset } from "@/lib/ships/types"
@@ -93,16 +94,6 @@ function text(value: unknown): string | null {
 function num(value: unknown): number | null {
   if (typeof value === "number" && Number.isFinite(value)) return value
   if (typeof value === "string" && value.trim() && Number.isFinite(Number(value))) return Number(value)
-  return null
-}
-
-function mediaUrl(images: unknown): string | null {
-  if (!Array.isArray(images)) return null
-  for (const row of images) {
-    const image = record(row)
-    const url = text(image?.thumbnail_url) ?? text(image?.original_url)
-    if (url?.startsWith("https://")) return url
-  }
   return null
 }
 
@@ -256,7 +247,7 @@ function dedupeLasers(items: Raw[]): CatalogItem[] {
       resistance: modifier(laser?.modifier_map, "resistance"),
       instability: modifier(laser?.modifier_map, "laser_instability"),
       window: modifier(laser?.modifier_map, "optimal_charge_window_size"),
-      image: mediaUrl(item.images),
+      image: gearArt(name),
     }
     const current = byName.get(name)
     if (!current || next.maxPower > current.maxPower) byName.set(name, next)
@@ -281,7 +272,7 @@ function readModules(items: Raw[]): CatalogItem[] {
         resistance: modifier(mod.modifier_map, "resistance"),
         instability: modifier(mod.modifier_map, "laser_instability"),
         window: modifier(mod.modifier_map, "optimal_charge_window_size"),
-        image: mediaUrl(item.images),
+        image: gearArt(name),
       },
     ]
   })
@@ -305,7 +296,7 @@ function readGadgets(items: Raw[]): CatalogItem[] {
         resistance: modifier(mod?.modifier_map, "resistance"),
         instability: modifier(mod?.modifier_map, "laser_instability"),
         window: modifier(mod?.modifier_map, "optimal_charge_window_size"),
-        image: mediaUrl(item.images),
+        image: gearArt(name),
       },
     ]
   })
@@ -339,12 +330,7 @@ function readPresets(payload: unknown): RockPreset[] {
       percentFromUnknown(rock.typicalInstability) ??
       percentFromUnknown(rock.typical_instability)
     if (resistance === null) continue
-    const image =
-      text(rock.image) ??
-      text(rock.imageUrl) ??
-      text(rock.thumbnail) ??
-      mediaUrl(rock.images)
-    presets.push({ name, resistance, instability, image: image?.startsWith("https://") ? image : null })
+    presets.push({ name, resistance, instability, image: oreArt(name) })
   }
   return presets.sort((a, b) => a.name.localeCompare(b.name))
 }
@@ -526,7 +512,7 @@ function buildFlyable(vehicle: Raw, items: Awaited<ReturnType<typeof catalogs>>,
         size: num(item.size) ?? 0,
         slots: Array.isArray(item.ports) ? item.ports.filter((port) => record(port)?.type === "SalvageModifier").length : 0,
       })),
-    image: mediaUrl(vehicle.images),
+    image: null,
   }
 }
 
@@ -576,7 +562,7 @@ function buildConcept(matrix: Raw, notes: string[], version: string | null, slug
     loaners: loanersOf(matrix),
     conceptNotes: notes,
     calculatorHref: slug === "arrastra" ? "/ships/arrastra/calculator" : null,
-    image: mediaUrl(matrix.images),
+    image: null,
   }
 }
 
@@ -600,7 +586,7 @@ export async function loadHangar(): Promise<{ version: string | null; cards: Shi
             capacity: ore && ore > 0 ? `${ore} SCU ore` : `${cargo ?? 0} SCU`,
             version: text(vehicle.version) ?? version,
             loaded: true,
-            image: mediaUrl(vehicle.images),
+            image: shipArt(ship.slug)?.src ?? null,
           }
         }
         const matrix = await getWikiShipMatrix(ship.matrixName)
@@ -617,7 +603,7 @@ export async function loadHangar(): Promise<{ version: string | null; cards: Shi
           capacity: `${num(matrix.cargo_capacity) ?? "?"} SCU`,
           version,
           loaded: true,
-          image: mediaUrl(matrix.images),
+          image: shipArt(ship.slug)?.src ?? null,
         }
       } catch {
         return {
@@ -630,7 +616,7 @@ export async function loadHangar(): Promise<{ version: string | null; cards: Shi
           capacity: "—",
           version,
           loaded: false,
-          image: null,
+          image: shipArt(ship.slug)?.src ?? null,
         }
       }
     }),
@@ -646,7 +632,7 @@ export async function loadShip(slug: string): Promise<ShipPage | null> {
     const matrix = await getWikiShipMatrix(ship.matrixName)
     if (!matrix) return null
     const notes = ship.slug === "arrastra" ? ARRASTRA_NOTES : VULCAN_NOTES
-    return buildConcept(matrix, notes, version, ship.slug)
+    return { ...buildConcept(matrix, notes, version, ship.slug), image: shipArt(ship.slug)?.src ?? null }
   }
   const vehicle = await getWikiVehicle(ship.wikiSlug)
   if (!vehicle) return null
@@ -654,6 +640,7 @@ export async function loadShip(slug: string): Promise<ShipPage | null> {
   const page = buildFlyable(vehicle, items, version)
   return {
     ...page,
+    image: shipArt(ship.slug)?.src ?? null,
     slug: ship.slug,
     loaners: [],
     conceptNotes: [],

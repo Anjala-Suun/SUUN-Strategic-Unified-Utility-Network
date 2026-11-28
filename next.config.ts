@@ -28,7 +28,7 @@ function contentSecurityPolicy(): string {
     "script-src-attr 'none'",
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self'",
-    "img-src 'self' data: blob: https://robertsspaceindustries.com https://*.robertsspaceindustries.com https://i.ytimg.com",
+    "img-src 'self' data: blob: https://robertsspaceindustries.com https://*.robertsspaceindustries.com https://i.ytimg.com https://cdn.star-citizen.wiki https://media.starcitizen.tools https://cstone.space https://media.robertsspaceindustries.com",
     `connect-src 'self' ${supabaseConnectSources()}`,
     "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
     "media-src 'self' https://www.youtube.com https://www.youtube-nocookie.com",
@@ -53,6 +53,15 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      { protocol: "https", hostname: "cdn.star-citizen.wiki" },
+      { protocol: "https", hostname: "media.starcitizen.tools" },
+      { protocol: "https", hostname: "cstone.space" },
+      { protocol: "https", hostname: "media.robertsspaceindustries.com" },
+    ],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   // The dev server is opened at 127.0.0.1 while Next allows localhost by default.

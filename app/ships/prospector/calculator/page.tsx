@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import { PageIntro } from "@/components/page-intro"
 import { RockCalculator } from "@/components/ships/rock-calculator"
@@ -20,6 +21,15 @@ export default async function ProspectorCalculatorPage() {
           {catalog.version ? ` Catalog ${catalog.version}.` : ""}
         </p>
       </PageIntro>
+      <figure className="ship-hero">
+        <Image
+          src="/ships/prospector.webp"
+          alt="MISC Prospector in full color"
+          fill
+          priority
+          sizes="(min-width: 1100px) 1500px, 100vw"
+        />
+      </figure>
       <p className="ship-actions">
         <Link className="btn btn-ghost" href="/ships/prospector">
           Back to the Prospector

@@ -2,7 +2,18 @@
 
 import { useMemo, useState } from "react"
 import { evaluateBreak, type EquippedModule } from "@/lib/ships/break"
+import { MediaThumb } from "@/components/ships/media-thumb"
 import type { CatalogItem, RockPreset } from "@/lib/ships/types"
+
+function chips(item: CatalogItem) {
+  const rows = [
+    item.passive ? "Passive" : "Active",
+    item.resistance ? `Resistance ${item.resistance}%` : null,
+    item.powerModifier ? `Power ${item.powerModifier > 0 ? "+" : ""}${Math.round(item.powerModifier * 100)}%` : null,
+    item.instability ? `Instability ${item.instability}%` : null,
+  ].filter((chip): chip is string => Boolean(chip))
+  return rows
+}
 
 export function RockCalculator({
   heads,
@@ -81,130 +92,172 @@ export function RockCalculator({
 
   return (
     <form className="calc" onSubmit={(event) => event.preventDefault()}>
-      <div className="calc-grid">
-        <label className="ship-field">
-          Mass (kg)
-          <input inputMode="decimal" value={mass} onChange={(event) => setMass(event.target.value)} />
-        </label>
-        <label className="ship-field">
-          Resistance (%)
-          <input inputMode="decimal" value={resistance} onChange={(event) => setResistance(event.target.value)} />
-        </label>
-        <label className="ship-field">
-          Instability (optional, %)
-          <input inputMode="decimal" value={instability} onChange={(event) => setInstability(event.target.value)} />
-        </label>
-        <label className="ship-field">
-          Laser head
-          <select value={headId} onChange={(event) => { setHeadId(event.target.value); setModuleIds([]) }}>
-            {heads.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name} · {item.maxPower.toLocaleString("en-US")} power · {item.slots} slots
-              </option>
-            ))}
-          </select>
-        </label>
-        {presets.length ? (
-          <label className="ship-field">
-            Rock preset
-            <select
-              value=""
-              onChange={(event) => {
-                const preset = presets.find((item) => item.name === event.target.value)
-                if (!preset) return
-                setResistance(String(Math.round(preset.resistance * 10) / 10))
-                setInstability(preset.instability === null ? "" : String(Math.round(preset.instability * 10) / 10))
-              }}
-            >
-              <option value="">Type the scanner numbers, or pick a preset</option>
-              {presets.map((preset) => (
-                <option key={preset.name} value={preset.name}>
-                  {preset.name}
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : null}
-      </div>
-      {presetNote ? <p className="muted">{presetNote}</p> : null}
-      <fieldset className="calc-set">
-        <legend>Modules ({moduleIds.length}/{slots})</legend>
-        {slots === 0 ? <p className="muted">This head has no module slots.</p> : null}
-        <ul className="choice-list">
-          {modules.map((item) => {
-            const checked = moduleIds.includes(item.id)
-            return (
-              <li key={item.id}>
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={checked}
-                    disabled={!checked && moduleIds.length >= slots}
-                    onChange={() => toggleModule(item.id)}
-                  />
-                  <span>
-                    {item.name}
-                    {item.passive ? " · passive" : " · active"}
-                    {item.resistance ? ` · resistance ${item.resistance}%` : ""}
-                    {item.powerModifier ? ` · power ${Math.round(item.powerModifier * 100)}%` : ""}
-                  </span>
-                </label>
-                {checked && !item.passive ? (
-                  <label className="muted">
+      <div className="calc-layout">
+        <section className="calc-col">
+          <h2 className="section-rule">Scanner</h2>
+          <div className="calc-grid">
+            <label className="ship-field">
+              Mass (kg)
+              <input inputMode="decimal" value={mass} onChange={(event) => setMass(event.target.value)} />
+            </label>
+            <label className="ship-field">
+              Resistance (%)
+              <input inputMode="decimal" value={resistance} onChange={(event) => setResistance(event.target.value)} />
+            </label>
+            <label className="ship-field">
+              Instability (optional, %)
+              <input inputMode="decimal" value={instability} onChange={(event) => setInstability(event.target.value)} />
+            </label>
+            <label className="ship-field">
+              Laser head
+              <select
+                value={headId}
+                onChange={(event) => {
+                  setHeadId(event.target.value)
+                  setModuleIds([])
+                }}
+              >
+                {heads.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.name} · {item.maxPower.toLocaleString("en-US")} power · {item.slots} slots
+                  </option>
+                ))}
+              </select>
+            </label>
+            {presets.length ? (
+              <label className="ship-field">
+                Rock preset
+                <select
+                  defaultValue=""
+                  onChange={(event) => {
+                    const preset = presets.find((item) => item.name === event.target.value)
+                    if (!preset) return
+                    setResistance(String(Math.round(preset.resistance * 10) / 10))
+                    setInstability(preset.instability === null ? "" : String(Math.round(preset.instability * 10) / 10))
+                  }}
+                >
+                  <option value="">Type the scanner numbers, or pick a preset</option>
+                  {presets.map((preset) => (
+                    <option key={preset.name} value={preset.name}>
+                      {preset.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
+          </div>
+          {presetNote ? <p className="muted">{presetNote}</p> : null}
+          {head ? (
+            <figure className="gear-preview">
+              <MediaThumb src={head.image} alt="" kind="laser" />
+              <figcaption>
+                {head.name}
+                <span className="chip">{head.maxPower.toLocaleString("en-US")} power</span>
+                <span className="chip">{head.slots} slots</span>
+              </figcaption>
+            </figure>
+          ) : null}
+        </section>
+
+        <section className="calc-col">
+          <h2 className="section-rule">Modules ({moduleIds.length}/{slots})</h2>
+          {slots === 0 ? <p className="muted">This head has no module slots.</p> : null}
+          <ul className="module-grid">
+            {modules.map((item) => {
+              const checked = moduleIds.includes(item.id)
+              return (
+                <li key={item.id}>
+                  <label className={checked ? "module-card is-on" : "module-card"}>
                     <input
                       type="checkbox"
-                      checked={enabled[item.id] !== false}
-                      onChange={(event) => setEnabled((current) => ({ ...current, [item.id]: event.target.checked }))}
+                      checked={checked}
+                      disabled={!checked && moduleIds.length >= slots}
+                      onChange={() => toggleModule(item.id)}
                     />
-                    Count it as firing
+                    <MediaThumb src={item.image} alt="" kind="module" />
+                    <span className="module-copy">
+                      <strong>{item.name}</strong>
+                      <span className="chips">
+                        {chips(item).map((chip) => (
+                          <span key={chip} className={chip.startsWith("Power") ? "chip chip-hot" : "chip"}>
+                            {chip}
+                          </span>
+                        ))}
+                      </span>
+                    </span>
                   </label>
-                ) : null}
-              </li>
-            )
-          })}
-        </ul>
-      </fieldset>
-      <fieldset className="calc-set">
-        <legend>One gadget</legend>
-        <label className="ship-field">
-          Gadget
-          <select value={gadgetId} onChange={(event) => setGadgetId(event.target.value)}>
-            <option value="">None</option>
+                  {checked && !item.passive ? (
+                    <label className="firing-toggle">
+                      <input
+                        type="checkbox"
+                        checked={enabled[item.id] !== false}
+                        onChange={(event) => setEnabled((current) => ({ ...current, [item.id]: event.target.checked }))}
+                      />
+                      Count it as firing
+                    </label>
+                  ) : null}
+                </li>
+              )
+            })}
+          </ul>
+          <h2 className="section-rule">One gadget</h2>
+          <ul className="module-grid">
+            <li>
+              <label className={gadgetId === "" ? "module-card is-on" : "module-card"}>
+                <input type="radio" name="gadget" checked={gadgetId === ""} onChange={() => setGadgetId("")} />
+                <span className="module-copy">
+                  <strong>None</strong>
+                </span>
+              </label>
+            </li>
             {gadgets.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name}
-                {item.resistance ? ` · resistance ${item.resistance}%` : ""}
-              </option>
+              <li key={item.id}>
+                <label className={gadgetId === item.id ? "module-card is-on" : "module-card"}>
+                  <input type="radio" name="gadget" checked={gadgetId === item.id} onChange={() => setGadgetId(item.id)} />
+                  <MediaThumb src={item.image} alt="" kind="gadget" />
+                  <span className="module-copy">
+                    <strong>{item.name}</strong>
+                    <span className="chips">
+                      {item.resistance ? <span className="chip">Resistance {item.resistance}%</span> : null}
+                      {item.instability ? <span className="chip">Instability {item.instability}%</span> : null}
+                    </span>
+                  </span>
+                </label>
+              </li>
             ))}
-          </select>
-        </label>
-      </fieldset>
-      {result ? (
-        <div className="panel" aria-live="polite">
-          <p className="eyebrow">{result.canBreak ? "It can break" : "It cannot break"}</p>
-          <p className="lede">
-            Active power {Math.round(result.activePower).toLocaleString("en-US")} versus required{" "}
-            {Number.isFinite(result.requiredPower) ? Math.round(result.requiredPower).toLocaleString("en-US") : "beyond the cap"}.
-            Effective resistance {Math.round(result.effectiveResistance * 1000) / 10}%. Largest mass at this resistance{" "}
-            {Math.round(result.maxMass).toLocaleString("en-US")} kg.
-          </p>
-          {result.caution ? (
-            <p>The surplus is under 10%. Rocks vary in the charge minigame, so treat this as close.</p>
-          ) : null}
-          <p>{result.windowNote}</p>
-          {result.adjustedInstability !== null ? (
-            <p className="muted">Adjusted instability {Math.round(result.adjustedInstability * 10) / 10}%.</p>
-          ) : null}
-          {result.canBreak ? null : (
-            <p>
-              Try Helix I with Surge and Sabir on a resistant rock, or a lighter mass. Klein-S1 is the no-slot alternative.
-              That is a 4.10.3 starting point, not a guarantee.
-            </p>
+          </ul>
+        </section>
+
+        <aside className={result && !result.canBreak ? "calc-results panel is-warn" : "calc-results panel"} aria-live="polite">
+          <h2 className="section-rule">Verdict</h2>
+          {result ? (
+            <>
+              <p className="verdict">{result.canBreak ? "It can break" : "It cannot break"}</p>
+              <p>
+                Active power {Math.round(result.activePower).toLocaleString("en-US")} versus required{" "}
+                {Number.isFinite(result.requiredPower) ? Math.round(result.requiredPower).toLocaleString("en-US") : "beyond the cap"}.
+              </p>
+              <p>
+                Effective resistance {Math.round(result.effectiveResistance * 1000) / 10}%. Largest mass at this resistance{" "}
+                {Math.round(result.maxMass).toLocaleString("en-US")} kg.
+              </p>
+              {result.caution ? <p className="chip chip-hot">Surplus under 10%. Treat this rock as close.</p> : null}
+              <p>{result.windowNote}</p>
+              {result.adjustedInstability !== null ? (
+                <p className="muted">Adjusted instability {Math.round(result.adjustedInstability * 10) / 10}%.</p>
+              ) : null}
+              {result.canBreak ? null : (
+                <p>
+                  Try Helix I with Surge and Sabir, or a lighter mass. Klein-S1 is the no-slot alternative. A 4.10.3 starting
+                  point, not a guarantee.
+                </p>
+              )}
+            </>
+          ) : (
+            <p className="muted">Enter a mass above zero and a resistance to score the rock.</p>
           )}
-        </div>
-      ) : (
-        <p className="muted">Enter a mass above zero and a resistance to score the rock.</p>
-      )}
+        </aside>
+      </div>
     </form>
   )
 }

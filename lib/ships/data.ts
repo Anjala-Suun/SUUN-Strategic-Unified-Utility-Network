@@ -24,6 +24,7 @@ export type ShipCard = {
   capacity: string
   version: string | null
   loaded: boolean
+  image: string | null
 }
 
 export type HardpointRow = {
@@ -63,6 +64,7 @@ export type ShipPage = {
   loaners: { name: string; slug: string }[]
   conceptNotes: string[]
   calculatorHref: string | null
+  image: string | null
 }
 
 export type CalculatorCatalog = {
@@ -91,6 +93,16 @@ function text(value: unknown): string | null {
 function num(value: unknown): number | null {
   if (typeof value === "number" && Number.isFinite(value)) return value
   if (typeof value === "string" && value.trim() && Number.isFinite(Number(value))) return Number(value)
+  return null
+}
+
+function mediaUrl(images: unknown): string | null {
+  if (!Array.isArray(images)) return null
+  for (const row of images) {
+    const image = record(row)
+    const url = text(image?.thumbnail_url) ?? text(image?.original_url)
+    if (url?.startsWith("https://")) return url
+  }
   return null
 }
 
@@ -244,6 +256,7 @@ function dedupeLasers(items: Raw[]): CatalogItem[] {
       resistance: modifier(laser?.modifier_map, "resistance"),
       instability: modifier(laser?.modifier_map, "laser_instability"),
       window: modifier(laser?.modifier_map, "optimal_charge_window_size"),
+      image: mediaUrl(item.images),
     }
     const current = byName.get(name)
     if (!current || next.maxPower > current.maxPower) byName.set(name, next)
@@ -268,6 +281,7 @@ function readModules(items: Raw[]): CatalogItem[] {
         resistance: modifier(mod.modifier_map, "resistance"),
         instability: modifier(mod.modifier_map, "laser_instability"),
         window: modifier(mod.modifier_map, "optimal_charge_window_size"),
+        image: mediaUrl(item.images),
       },
     ]
   })
@@ -291,6 +305,7 @@ function readGadgets(items: Raw[]): CatalogItem[] {
         resistance: modifier(mod?.modifier_map, "resistance"),
         instability: modifier(mod?.modifier_map, "laser_instability"),
         window: modifier(mod?.modifier_map, "optimal_charge_window_size"),
+        image: mediaUrl(item.images),
       },
     ]
   })
@@ -324,7 +339,12 @@ function readPresets(payload: unknown): RockPreset[] {
       percentFromUnknown(rock.typicalInstability) ??
       percentFromUnknown(rock.typical_instability)
     if (resistance === null) continue
-    presets.push({ name, resistance, instability })
+    const image =
+      text(rock.image) ??
+      text(rock.imageUrl) ??
+      text(rock.thumbnail) ??
+      mediaUrl(rock.images)
+    presets.push({ name, resistance, instability, image: image?.startsWith("https://") ? image : null })
   }
   return presets.sort((a, b) => a.name.localeCompare(b.name))
 }
@@ -506,6 +526,7 @@ function buildFlyable(vehicle: Raw, items: Awaited<ReturnType<typeof catalogs>>,
         size: num(item.size) ?? 0,
         slots: Array.isArray(item.ports) ? item.ports.filter((port) => record(port)?.type === "SalvageModifier").length : 0,
       })),
+    image: mediaUrl(vehicle.images),
   }
 }
 
@@ -555,6 +576,7 @@ function buildConcept(matrix: Raw, notes: string[], version: string | null, slug
     loaners: loanersOf(matrix),
     conceptNotes: notes,
     calculatorHref: slug === "arrastra" ? "/ships/arrastra/calculator" : null,
+    image: mediaUrl(matrix.images),
   }
 }
 
@@ -578,6 +600,7 @@ export async function loadHangar(): Promise<{ version: string | null; cards: Shi
             capacity: ore && ore > 0 ? `${ore} SCU ore` : `${cargo ?? 0} SCU`,
             version: text(vehicle.version) ?? version,
             loaded: true,
+            image: mediaUrl(vehicle.images),
           }
         }
         const matrix = await getWikiShipMatrix(ship.matrixName)
@@ -594,6 +617,7 @@ export async function loadHangar(): Promise<{ version: string | null; cards: Shi
           capacity: `${num(matrix.cargo_capacity) ?? "?"} SCU`,
           version,
           loaded: true,
+          image: mediaUrl(matrix.images),
         }
       } catch {
         return {
@@ -606,6 +630,7 @@ export async function loadHangar(): Promise<{ version: string | null; cards: Shi
           capacity: "—",
           version,
           loaded: false,
+          image: null,
         }
       }
     }),

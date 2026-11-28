@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import Image from "next/image"
 import { PageIntro } from "@/components/page-intro"
+import { MediaThumb } from "@/components/ships/media-thumb"
 import { HANGAR } from "@/lib/ships/hangar"
 import { loadShip } from "@/lib/ships/data"
 
@@ -37,6 +39,21 @@ export default async function ShipPage({ params }: { params: Promise<{ slug: str
           {ship.version ? ` Patch ${ship.version}.` : ""}
         </p>
       </PageIntro>
+      {ship.slug === "prospector" ? (
+        <figure className="ship-hero">
+          <Image
+            src="/ships/prospector.webp"
+            alt="MISC Prospector in full color"
+            fill
+            priority
+            sizes="(min-width: 1100px) 1500px, 100vw"
+          />
+        </figure>
+      ) : (
+        <figure className="ship-hero">
+          <MediaThumb src={ship.image} alt="" kind="ship" large />
+        </figure>
+      )}
       {ship.dimensions ? <p className="lede">{ship.dimensions}</p> : null}
       {ship.capacityNote ? <p className="muted">{ship.capacityNote}</p> : null}
       {ship.calculatorHref ? (
@@ -97,6 +114,7 @@ export default async function ShipPage({ params }: { params: Promise<{ slug: str
               <ul className="spec-list">
                 {ship.miningHeads.map((head) => (
                   <li key={head.id}>
+                    <MediaThumb src={head.image} alt="" kind="laser" />
                     <span>{head.name}</span>
                     <strong>{head.maxPower.toLocaleString("en-US")} power</strong>
                     <em>
@@ -148,8 +166,9 @@ export default async function ShipPage({ params }: { params: Promise<{ slug: str
 
       <footer className="ship-sources">
         <p>
-          Ship specs from{" "}
-          <a href="https://api.star-citizen.wiki">api.star-citizen.wiki</a> and{" "}
+          Ship specs and photos from{" "}
+          <a href="https://api.star-citizen.wiki">api.star-citizen.wiki</a> /{" "}
+          <a href="https://star-citizen.wiki">star-citizen.wiki</a> and{" "}
           <a href="https://starcitizen.tools">starcitizen.tools</a>
           {ship.version ? ` · ${ship.version}` : ""}. Prices, when shown, come from the Wiki&apos;s UEX
           feed. Check the page again after a patch.

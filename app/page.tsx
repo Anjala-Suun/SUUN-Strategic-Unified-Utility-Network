@@ -20,8 +20,8 @@ export default function HomePage() {
           <div className="clip">
             <Image
               className="plate-photo"
-              src="/brand/banner.jpg"
-              alt=""
+              src="/ships/prospector.webp"
+              alt="MISC Prospector mining in full color"
               fill
               priority
               sizes="(min-width: 900px) 42vw, 100vw"
@@ -31,7 +31,7 @@ export default function HomePage() {
           <span className="vert">Faith · Work · Stewardship</span>
           <div className="plate-cap">
             Plate 01
-            <b>Claim SB-117, cutting</b>
+            <b>Claim SB-117 · Prospector</b>
           </div>
           <ServiceBadge />
         </div>

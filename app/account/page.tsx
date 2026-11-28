@@ -23,6 +23,7 @@ const STATUS: Record<string, string> = {
   "code-missing": "Generate a code before verifying.",
   "sc-key": "The Star Citizen API key is not set on the server, so the bio could not be checked.",
   lookup: "The RSI profile could not be loaded. Try again in a minute.",
+  missing: "That RSI handle was not found.",
   bio: "The RSI bio does not contain the code yet.",
   storage: "The check succeeded, but the server could not record it. Set the server-only service role key.",
   verified: "The RSI handle is verified.",

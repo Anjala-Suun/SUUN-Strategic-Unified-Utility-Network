@@ -1,5 +1,6 @@
 import assert from "node:assert/strict"
 import test from "node:test"
+import { readCitizenPage, readCitizenProfile } from "@/lib/auth/rsi"
 import { namesMatch, parseMembers, parseOrganization } from "./parse"
 import { starCitizenUrl } from "./sc-url"
 
@@ -65,6 +66,28 @@ test("parses member rows from handle or nickname fields", () => {
   assert.equal(members[1]?.handle, "pilot")
   assert.equal(members[1]?.rank, "Member")
   assert.equal(members[1]?.avatarUrl, "https://cdn.example.test/p.jpg")
+})
+
+test("nested v2 user payload keeps the main org and affiliations", () => {
+  const profile = readCitizenProfile({
+    data: {
+      profile: { bio: { html: "<p>Hello &amp; welcome</p>" } },
+      organization: {
+        organization: { info: { sid: "SBIND" } },
+        affiliations: [{ sid: "SBIND" }, { sid: "WELCOME" }],
+      },
+    },
+  })
+  assert.equal(profile.bio, "Hello & welcome")
+  assert.deepEqual(profile.orgSids, ["SBIND", "WELCOME"])
+})
+
+test("RSI HTML parse decodes the bio and reads org SIDs", () => {
+  const profile = readCitizenPage(
+    '<div class="entry bio"><span class="label">Bio</span><div class="value">&#83;UUN-AB23CD</div></div><a href="/orgs/SBIND">x</a>',
+  )
+  assert.equal(profile.bio, "SUUN-AB23CD")
+  assert.deepEqual(profile.orgSids, ["SBIND"])
 })
 
 test("refuses refresh=true and stays on v2", () => {

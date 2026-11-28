@@ -4,9 +4,9 @@ import "server-only"
 
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
-import { getCitizen } from "@/lib/api/starcitizen"
+import { CitizenNotFoundError, getCitizen, getCitizenPage } from "@/lib/api/starcitizen"
 import { MissingApiKeyError } from "@/lib/api/http"
-import { bioHasCode, handleIsValid, listsOrg, makeVerifyCode, normalizeHandle } from "@/lib/auth/rsi"
+import { bioHasCode, handleIsValid, listsOrg, makeVerifyCode, normalizeHandle, type CitizenProfile } from "@/lib/auth/rsi"
 import { rateLimit } from "@/lib/security/rate-limit"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { createClient } from "@/lib/supabase/server"
@@ -53,6 +53,33 @@ export async function signOut() {
   redirect("/")
 }
 
+async function loadCitizenForVerify(handle: string, code: string): Promise<CitizenProfile> {
+  let cached: CitizenProfile | null = null
+  let missingKey = false
+  try {
+    cached = await getCitizen(handle)
+  } catch (error) {
+    if (error instanceof MissingApiKeyError) missingKey = true
+    else if (!(error instanceof CitizenNotFoundError)) console.error("RSI verify lookup failed")
+  }
+
+  if (cached && bioHasCode(cached.bio, code)) return cached
+
+  try {
+    const live = await getCitizenPage(handle)
+    return {
+      bio: live.bio,
+      orgSids: live.orgSids.length > 0 ? live.orgSids : (cached?.orgSids ?? []),
+    }
+  } catch (error) {
+    if (error instanceof CitizenNotFoundError) redirect("/account?status=missing")
+    if (cached) return cached
+    if (missingKey) redirect("/account?status=sc-key")
+    console.error("RSI verify lookup failed")
+    redirect("/account?status=lookup")
+  }
+}
+
 async function requireUser() {
   const supabase = await createClient()
   const { data } = await supabase.auth.getUser()
@@ -90,15 +117,7 @@ export async function verifyRsiLink() {
   const code = typeof profile?.rsi_verify_code === "string" ? profile.rsi_verify_code : ""
   if (!handleIsValid(handle) || !code) redirect("/account?status=code-missing")
 
-  let citizen
-  try {
-    citizen = await getCitizen(handle)
-  } catch (error) {
-    if (error instanceof MissingApiKeyError) redirect("/account?status=sc-key")
-    console.error("RSI verify lookup failed")
-    redirect("/account?status=lookup")
-  }
-
+  const citizen = await loadCitizenForVerify(handle, code)
   if (!bioHasCode(citizen.bio, code)) redirect("/account?status=bio")
 
   const admin = createAdminClient()

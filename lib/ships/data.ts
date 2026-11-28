@@ -505,13 +505,15 @@ function buildFlyable(vehicle: Raw, items: Awaited<ReturnType<typeof catalogs>>,
     recommendations,
     roleNotes,
     miningHeads: mining[0] ? items.lasers.filter((head) => head.size >= (mining[0]?.min ?? 1) && head.size <= (mining[0]?.max ?? 1)) : [],
-    salvageHeads: items.salvage
-      .filter((item) => text(item.classification) === "Ship.Salvage.Head")
-      .map((item) => ({
-        name: text(item.name) ?? "Head",
-        size: num(item.size) ?? 0,
-        slots: Array.isArray(item.ports) ? item.ports.filter((port) => record(port)?.type === "SalvageModifier").length : 0,
-      })),
+    salvageHeads: salvage.length
+      ? items.salvage
+          .filter((item) => text(item.classification) === "Ship.Salvage.Head")
+          .map((item) => ({
+            name: text(item.name) ?? "Head",
+            size: num(item.size) ?? 0,
+            slots: Array.isArray(item.ports) ? item.ports.filter((port) => record(port)?.type === "SalvageModifier").length : 0,
+          }))
+      : [],
     image: null,
   }
 }

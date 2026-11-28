@@ -35,13 +35,26 @@ export default async function ShipPage({ params }: { params: Promise<{ slug: str
   if (!ship) notFound()
 
   return (
-    <div className="page-shell">
+    <div className="page-shell ship-page">
       <PageIntro eyebrow={ship.concept ? "Concept" : ship.role} title={ship.name}>
         <p>
-          {ship.manufacturer}. {ship.size}. Crew {ship.crew}. {ship.capacity}. Status {ship.statusLabel}.
-          {ship.version ? ` Patch ${ship.version}.` : ""}
+          {ship.manufacturer}
+          {ship.version ? ` · patch ${ship.version}` : ""}.
         </p>
       </PageIntro>
+      <ul className="data-tiles ship-facts">
+        {[
+          ["Size", ship.size],
+          ["Crew", ship.crew],
+          ["Capacity", ship.capacity],
+          ["Status", ship.statusLabel],
+        ].map(([label, value]) => (
+          <li key={label}>
+            <span>{label}</span>
+            <strong>{value}</strong>
+          </li>
+        ))}
+      </ul>
       {ship.image ? (
         <figure className="ship-hero">
           <Image
@@ -77,7 +90,7 @@ export default async function ShipPage({ params }: { params: Promise<{ slug: str
         <section className="ship-section">
           <h2>Sourced specifications</h2>
           <p className="muted">Concept-only. A value stays TBA when no brochure, Q&amp;A, or datamine states it.</p>
-          <ul className="spec-list">
+          <ul className="data-tiles">
             {(ship.slug === "arrastra" ? ARRASTRA_SPECS : VULCAN_SPECS).map((row) => (
               <li key={row.label}>
                 <span>{row.label}</span>
@@ -92,7 +105,7 @@ export default async function ShipPage({ params }: { params: Promise<{ slug: str
       {ship.slug === "vulcan" ? (
         <section className="ship-section">
           <h2>Repair gear</h2>
-          <ul className="spec-list">
+          <ul className="data-tiles">
             {VULCAN_GEAR.map((row) => (
               <li key={row.name}>
                 <span>{row.name}</span>
@@ -122,11 +135,14 @@ export default async function ShipPage({ params }: { params: Promise<{ slug: str
       {ship.concept ? (
         <section className="ship-section">
           <h2>Not flyable yet</h2>
-          <ul className="choice-list">
-            {ship.conceptNotes.map((note) => (
-              <li key={note}>{note}</li>
-            ))}
-          </ul>
+          <details className="fold">
+            <summary>Brochure notes ({ship.conceptNotes.length})</summary>
+            <ul className="choice-list">
+              {ship.conceptNotes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          </details>
           {ship.loaners.length ? (
             <p>
               Loaners from the Ship Matrix: {ship.loaners.map((loaner) => loaner.name).join(", ")}.
@@ -139,7 +155,7 @@ export default async function ShipPage({ params }: { params: Promise<{ slug: str
         <>
           <section className="ship-section">
             <h2>Hardpoints</h2>
-            <ul className="spec-list">
+            <ul className="data-tiles">
               {ship.hardpoints.map((row) => (
                 <li key={row.label}>
                   <span>{row.label}</span>
@@ -166,7 +182,7 @@ export default async function ShipPage({ params }: { params: Promise<{ slug: str
           {ship.miningHeads.length ? (
             <section className="ship-section">
               <h2>Mining heads that fit</h2>
-              <ul className="spec-list">
+              <ul className="data-tiles">
                 {ship.miningHeads.map((head) => (
                   <li key={head.id}>
                     <MediaThumb src={head.image} alt={head.name} kind="laser" />
@@ -183,7 +199,7 @@ export default async function ShipPage({ params }: { params: Promise<{ slug: str
           {ship.salvageHeads.length ? (
             <section className="ship-section">
               <h2>Salvage heads</h2>
-              <ul className="spec-list">
+              <ul className="data-tiles">
                 {ship.salvageHeads.map((head) => (
                   <li key={head.name}>
                     <span>{head.name}</span>
@@ -200,7 +216,7 @@ export default async function ShipPage({ params }: { params: Promise<{ slug: str
               Scored from the Wiki catalog for this patch, with a small preference for industrial parts.
               A starting point, not a guarantee.
             </p>
-            <ul className="spec-list">
+            <ul className="spec-list spec-compact">
               {ship.recommendations.map((row) => (
                 <li key={row.slot}>
                   <span>{row.slot}</span>

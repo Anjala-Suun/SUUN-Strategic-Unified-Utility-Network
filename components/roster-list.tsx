@@ -18,34 +18,24 @@ function Avatar({ member }: { member: OrgMember }) {
     return (
       // Avatars come from whatever host RSI stored, so they stay on a plain img.
       // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={member.avatarUrl}
-        alt=""
-        width={48}
-        height={48}
-        className="size-12 rounded-full bg-muted object-cover"
-      />
+      <img src={member.avatarUrl} alt="" width={48} height={48} className="avatar" />
     )
   }
-  return (
-    <span className="inline-flex size-12 items-center justify-center rounded-full bg-muted font-heading text-sm font-semibold">
-      {initials(member.display)}
-    </span>
-  )
+  return <span className="avatar-fallback">{initials(member.display)}</span>
 }
 
 function MemberRow({ member }: { member: OrgMember }) {
   const profile = `https://robertsspaceindustries.com/citizens/${encodeURIComponent(member.handle)}`
   return (
-    <li className="flex items-center gap-3 border-b border-border px-4 py-3 last:border-b-0">
+    <li>
       <Avatar member={member} />
-      <div className="min-w-0 flex-1">
-        <a className="block truncate font-medium hover:underline" href={profile}>
+      <div className="member-copy">
+        <a className="member-name" href={profile}>
           {member.display}
         </a>
-        <p className="truncate text-sm text-muted-foreground">{member.handle}</p>
+        <p className="member-handle">{member.handle}</p>
       </div>
-      <p className="shrink-0 text-sm text-muted-foreground">{member.rank}</p>
+      <p className="member-rank">{member.rank}</p>
     </li>
   )
 }
@@ -64,7 +54,7 @@ export async function RosterList() {
 
   if (!roster) {
     return (
-      <p className="rounded-2xl border border-border bg-card px-4 py-6 text-sm leading-6 text-muted-foreground">
+      <p className="panel muted">
         {failure === "missing"
           ? `Add SC_API_KEY to load the ${ORG_NAME} roster. Handle, display name, rank, and avatar come from the unofficial Star Citizen API.`
           : message}
@@ -73,20 +63,16 @@ export async function RosterList() {
   }
 
   if (roster.members.length === 0) {
-    return (
-      <p className="rounded-2xl border border-border bg-card px-4 py-6 text-sm text-muted-foreground">
-        The roster response did not include any members.
-      </p>
-    )
+    return <p className="panel muted">The roster response did not include any members.</p>
   }
 
   return (
     <div>
-      <p className="mb-3 text-sm text-muted-foreground">
+      <p className="roster-meta">
         {roster.total ?? roster.members.length} on the RSI roster
         {roster.truncated ? ". Showing the first pages only." : "."}
       </p>
-      <ul className="overflow-hidden rounded-2xl border border-border bg-card">
+      <ul className="roster-list">
         {roster.members.map((member) => (
           <MemberRow key={member.handle} member={member} />
         ))}
@@ -97,9 +83,9 @@ export async function RosterList() {
 
 export function RosterFallback() {
   return (
-    <div className="space-y-2" aria-hidden="true">
+    <div className="skeleton-stack" aria-hidden="true">
       {Array.from({ length: 4 }, (_, index) => (
-        <div key={index} className="h-16 animate-pulse rounded-2xl bg-card" />
+        <div key={index} className="skeleton" />
       ))}
     </div>
   )

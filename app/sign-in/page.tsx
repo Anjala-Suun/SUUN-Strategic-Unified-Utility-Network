@@ -21,20 +21,20 @@ async function SignInPanel({
   const sent = params.sent === "1"
 
   return (
-    <div className="max-w-md space-y-4">
+    <div className="form-narrow">
       {sent ? (
-        <p className="rounded-xl border border-border bg-card px-4 py-3 text-sm leading-6" role="status">
+        <p className="alert" role="status">
           Check that inbox for a sign-in link. It expires in about an hour, and you can request
           another after a minute.
         </p>
       ) : null}
       {error ? (
-        <p className="rounded-xl border border-destructive/40 bg-card px-4 py-3 text-sm leading-6 text-destructive" role="alert">
+        <p className="alert alert-error" role="alert">
           {error}
         </p>
       ) : null}
-      <form action={sendMagicLink} className="space-y-3">
-        <label className="block text-sm font-medium" htmlFor="email">
+      <form action={sendMagicLink} className="form-narrow">
+        <label className="field-label" htmlFor="email">
           Email
         </label>
         <Input
@@ -45,11 +45,8 @@ async function SignInPanel({
           inputMode="email"
           required
           placeholder="you@example.com"
-          className="h-11 text-base md:text-base"
         />
-        <Button type="submit" className="h-11 px-4 text-base">
-          Email me a link
-        </Button>
+        <Button type="submit">Email me a link</Button>
       </form>
     </div>
   )
@@ -57,14 +54,14 @@ async function SignInPanel({
 
 export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="page-shell">
       <PageIntro eyebrow="Members" title="Sign in">
         <p>
           Members of {ORG_NAME} will use an email link. No password. The private tools behind this
           door are still placeholders.
         </p>
       </PageIntro>
-      <Suspense fallback={<p className="text-sm text-muted-foreground">Loading the form…</p>}>
+      <Suspense fallback={<p className="muted">Loading the form…</p>}>
         <SignInPanel searchParams={searchParams} />
       </Suspense>
     </div>

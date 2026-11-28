@@ -10,16 +10,16 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="page-shell">
       <PageIntro eyebrow="Public" title="About and lore">
         <p>
           {ORG_NAME} is a small Christian faith-based freelance industrial organization. Members take
-          on mining, salvage, cargo, and repair work, and train together on those jobs. The RSI
+          on mining, salvage, cargo, recovery, and repair work, and train together on those jobs. The RSI
           organization SID is {ORG_SID}.
         </p>
       </PageIntro>
-      <div className="max-w-2xl space-y-4">
-        <p className="text-base leading-7">
+      <div className="stack">
+        <p className="lede">
           The public RSI profile describes the crew as a dedicated collective specializing in resource
           extraction, asset recovery, and cargo, united around strategic operations.
         </p>

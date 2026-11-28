@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function RosterPage() {
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="page-shell">
       <PageIntro eyebrow="Public" title="Roster">
         <p>
           Handle, display name, rank, and avatar for {ORG_NAME}, read from the unofficial Star Citizen

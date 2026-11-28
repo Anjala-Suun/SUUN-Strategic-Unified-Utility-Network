@@ -2,74 +2,87 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useState } from "react"
+import { useEffect, useLayoutEffect, useState, type ReactNode } from "react"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { NAV_ITEMS } from "@/lib/org"
-import { cn } from "cn"
+
+const SHORT_LABEL: Record<string, string> = {
+  "/": "Home",
+  "/about": "About",
+  "/roster": "Roster",
+  "/operations": "Operations",
+  "/mining": "Mining",
+  "/media": "Media",
+}
 
 function isCurrent(pathname: string, href: string) {
   if (href === "/") return pathname === "/"
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
-export function SiteNav() {
+export function SiteNav({ cta }: { cta: ReactNode }) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
 
+  useEffect(() => {
+    setOpen(false)
+  }, [pathname])
+
+  useLayoutEffect(() => {
+    const header = document.querySelector<HTMLElement>(".site-header")
+    if (!header) return
+    const sync = () => {
+      document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`)
+    }
+    sync()
+    const observer = new ResizeObserver(sync)
+    observer.observe(header)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-nav-open", open)
+    return () => document.documentElement.removeAttribute("data-nav-open")
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [open])
+
   return (
-    <nav aria-label="Primary" className="flex items-center gap-2">
-      <button
-        type="button"
-        className="inline-flex h-11 items-center rounded-lg border border-border px-3 text-sm font-medium md:hidden"
-        aria-expanded={open}
-        aria-controls="mobile-nav"
-        onClick={() => setOpen((value) => !value)}
-      >
-        {open ? "Close" : "Menu"}
-      </button>
-      <ul className="hidden items-center gap-1 md:flex">
-        {NAV_ITEMS.map((item) => {
+    <>
+      <ul className={open ? "nav-links is-open" : "nav-links"} id="nav-links">
+        {NAV_ITEMS.map((item, index) => {
           const current = isCurrent(pathname, item.href)
+          const number = String(index + 1).padStart(2, "0")
           return (
             <li key={item.href}>
-              <Link
-                href={item.href}
-                aria-current={current ? "page" : undefined}
-                className={cn(
-                  "inline-flex h-10 items-center rounded-lg px-3 text-sm text-muted-foreground hover:bg-accent hover:text-foreground",
-                  current && "bg-accent text-foreground",
-                )}
-              >
-                {item.label}
+              <Link href={item.href} aria-current={current ? "page" : undefined}>
+                <span>{number}</span>
+                {SHORT_LABEL[item.href] ?? item.label}
               </Link>
             </li>
           )
         })}
+        <li onClick={() => setOpen(false)}>{cta}</li>
       </ul>
-      {open ? (
-        <ul
-          id="mobile-nav"
-          className="absolute inset-x-0 top-full border-b border-border bg-background px-4 py-3 md:hidden"
+      <div className="nav-tools">
+        <ThemeToggle />
+        <button
+          className="menu-btn"
+          type="button"
+          aria-expanded={open}
+          aria-controls="nav-links"
+          onClick={() => setOpen((value) => !value)}
         >
-          {NAV_ITEMS.map((item) => {
-            const current = isCurrent(pathname, item.href)
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={current ? "page" : undefined}
-                  className={cn(
-                    "flex h-11 items-center rounded-lg px-2 text-base text-muted-foreground",
-                    current && "bg-accent text-foreground",
-                  )}
-                  onClick={() => setOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
-      ) : null}
-    </nav>
+          {open ? "Close" : "Menu"}
+        </button>
+      </div>
+    </>
   )
 }

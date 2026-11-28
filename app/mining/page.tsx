@@ -19,18 +19,16 @@ const LATER = [
 
 export default function MiningPage() {
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="page-shell">
       <PageIntro eyebrow="Personal" title="Mining tracker">
         <p>
           A private log for rocks, ships, and refinery jobs. It is separate from the shared member
           operations, and it is not built yet.
         </p>
       </PageIntro>
-      <ul className="mb-6 grid gap-3 sm:grid-cols-2">
+      <ul className="later-list">
         {LATER.map((item) => (
-          <li key={item} className="rounded-2xl border border-border bg-card px-4 py-4 text-sm">
-            {item}
-          </li>
+          <li key={item}>{item}</li>
         ))}
       </ul>
       <PhaseNote>

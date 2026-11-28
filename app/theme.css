@@ -1,72 +1,200 @@
-/*
-  Strategic Unified Utility Network — design tokens
-
-  This is the only file a designer needs to restyle the site.
-  Components use these variables. They do not hard-code a palette.
-
-  Fonts are loaded in app/layout.tsx with next/font and published as:
-    --font-body
-    --font-display
-    --font-mono-face
-  Change the families there, then adjust the stacks below if the
-  fallbacks should change too.
-
-  The placeholder theme is a neutral dark space palette with one
-  warm accent, sampled from the sun in the current RSI mark.
+/* SUUN — Frostline Dispatch design tokens (Star Citizen project)
+   Fonts load in app/layout.tsx via next/font/google and are published as
+   --font-display-face (Bricolage Grotesque) and --font-body-face (Instrument Sans).
+   Google Fonts reference:
+   https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap
 */
 
-@theme inline {
-  --font-sans: var(--font-body), "Segoe UI", sans-serif;
-  --font-heading: var(--font-display), var(--font-body), "Arial Narrow", sans-serif;
-  --font-mono: var(--font-mono-face), ui-monospace, monospace;
-  --color-status-ok: var(--status-ok);
-  --color-status-missing: var(--status-missing);
-  --color-status-error: var(--status-error);
-}
-
 :root {
-  --font-body-stack: var(--font-body), "Segoe UI", sans-serif;
-  --font-display-stack: var(--font-display), "Arial Narrow", sans-serif;
-  --font-mono-stack: var(--font-mono-face), ui-monospace, monospace;
+  /* Typography */
+  --font-display: var(--font-display-face, "Bricolage Grotesque"), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: var(--font-body-face, "Instrument Sans"), "Instrument Sans", system-ui, sans-serif;
+  --text-xs: 0.7rem;
+  --text-sm: 0.78rem;
+  --text-md: 0.92rem;
+  --text-base: 1.05rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.35rem;
+  --text-display: clamp(2.5rem, 11.5vw, 6.2rem);
+  --leading-tight: 0.92;
+  --leading-body: 1.55;
+  --tracking-tight: -0.035em;
+  --tracking-wide: 0.16em;
 
-  --background: oklch(0.145 0.012 260);
-  --foreground: oklch(0.94 0.012 95);
-  --card: oklch(0.185 0.014 260);
-  --card-foreground: oklch(0.94 0.012 95);
-  --popover: oklch(0.185 0.014 260);
-  --popover-foreground: oklch(0.94 0.012 95);
-  --primary: oklch(0.84 0.11 92);
-  --primary-foreground: oklch(0.22 0.03 85);
-  --secondary: oklch(0.24 0.014 260);
-  --secondary-foreground: oklch(0.94 0.012 95);
-  --muted: oklch(0.22 0.012 260);
-  --muted-foreground: oklch(0.74 0.02 250);
-  --accent: oklch(0.28 0.018 255);
-  --accent-foreground: oklch(0.94 0.012 95);
-  --destructive: oklch(0.68 0.17 25);
-  --border: oklch(0.32 0.016 260);
-  --input: oklch(0.32 0.016 260);
-  --ring: oklch(0.78 0.1 92);
-  --chart-1: oklch(0.84 0.11 92);
-  --chart-2: oklch(0.74 0.02 250);
-  --chart-3: oklch(0.55 0.02 255);
-  --chart-4: oklch(0.4 0.02 260);
-  --chart-5: oklch(0.28 0.015 260);
-  --radius: 0.75rem;
-  --sidebar: oklch(0.165 0.012 260);
-  --sidebar-foreground: oklch(0.94 0.012 95);
-  --sidebar-primary: oklch(0.84 0.11 92);
-  --sidebar-primary-foreground: oklch(0.22 0.03 85);
-  --sidebar-accent: oklch(0.24 0.014 260);
-  --sidebar-accent-foreground: oklch(0.94 0.012 95);
-  --sidebar-border: oklch(0.32 0.016 260);
-  --sidebar-ring: oklch(0.78 0.1 92);
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.6rem;
+  --space-7: 2rem;
+  --space-8: 3rem;
+  --space-page: 1.1rem;
+  --header-h: 4rem;
 
-  --status-ok: oklch(0.78 0.13 155);
-  --status-missing: oklch(0.82 0.12 90);
-  --status-error: oklch(0.72 0.16 25);
+  /* Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-full: 999px;
+
+  /* Motion */
+  --duration-fast: 200ms;
+  --duration-med: 400ms;
+  --duration-slow: 900ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-spin: 28s;
+  --duration-drift: 26s;
+  --duration-sweep: 7s;
+
+  /* Shadcn / Tailwind aliases follow the active Frostline colors. */
+  --background: var(--color-bg);
+  --foreground: var(--color-fg);
+  --card: var(--color-bg-elevated);
+  --card-foreground: var(--color-fg);
+  --popover: var(--color-bg-elevated);
+  --popover-foreground: var(--color-fg);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-primary-fg);
+  --secondary: var(--color-bg-elevated);
+  --secondary-foreground: var(--color-fg);
+  --muted: var(--color-bg-elevated);
+  --muted-foreground: var(--color-fg-muted);
+  --accent: var(--color-bg-elevated);
+  --accent-foreground: var(--color-fg);
+  --destructive: var(--color-danger);
+  --border: var(--color-border);
+  --input: var(--color-border-strong);
+  --ring: var(--color-focus);
+  --radius: 0.5rem;
+  --sidebar: var(--color-bg);
+  --sidebar-foreground: var(--color-fg);
+  --sidebar-primary: var(--color-primary);
+  --sidebar-primary-foreground: var(--color-primary-fg);
+  --sidebar-accent: var(--color-bg-elevated);
+  --sidebar-accent-foreground: var(--color-fg);
+  --sidebar-border: var(--color-border);
+  --sidebar-ring: var(--color-focus);
+  --chart-1: var(--color-accent);
+  --chart-2: var(--color-sun);
+  --chart-3: var(--color-fg-muted);
+  --chart-4: var(--color-accent-bright);
+  --chart-5: var(--color-lede);
+  --status-ok: var(--color-status-ok);
+  --status-missing: var(--color-status-missing);
+  --status-error: var(--color-status-error);
 }
 
-html {
+/* Light (default, and explicit) */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #F3F7F8;
+  --color-bg-elevated: #E7EFF1;
+  --color-fg: #0A2433;
+  --color-fg-muted: #4B6573;
+  --color-lede: #24404F;
+  --color-accent: #0F6E7A;
+  --color-accent-bright: #6FE0D6;
+  --color-border: #D6E6EA;
+  --color-border-strong: #0A2433;
+  --color-sun: #FFC857;
+  --color-header-bg: rgba(243, 247, 248, 0.92);
+  --color-header-border: #D6E6EA;
+  --color-sheet: #0A2433;
+  --color-sheet-fg: #F3F7F8;
+  --color-primary: #0A2433;
+  --color-primary-fg: #F3F7F8;
+  --color-plate-from: #0F6E7A;
+  --color-plate-to: #6FE0D6;
+  --color-plate-scrim: rgba(10, 36, 51, 0.75);
+  --color-on-plate: #F3F7F8;
+  --color-badge-ring: #0A2433;
+  --color-badge-text: #F3F7F8;
+  --color-badge-disc: #F3F7F8;
+  --color-badge-stroke: #0A2433;
+  --color-focus: #0F6E7A;
+  --color-danger: #9F1239;
+  --color-status-ok: #0C6B45;
+  --color-status-missing: #7A4E00;
+  --color-status-error: #9F1239;
+  --shadow-badge: 0 8px 24px rgba(10, 36, 51, 0.35);
+  --shadow-header: 0 1px 0 rgba(10, 36, 51, 0.04);
+  --plate-photo-filter: grayscale(1) contrast(1.15) brightness(1.05);
+}
+
+/* Dark ice / ink / teal — system preference when no explicit data-theme=light */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: #07141A;
+    --color-bg-elevated: #0C1E28;
+    --color-fg: #E8F3F5;
+    --color-fg-muted: #A8C2CA;
+    --color-lede: #C5D6DC;
+    --color-accent: #4EC9C0;
+    --color-accent-bright: #6FE0D6;
+    --color-border: #1E3A44;
+    --color-border-strong: #C5D6DC;
+    --color-sun: #FFC857;
+    --color-header-bg: rgba(7, 20, 26, 0.92);
+    --color-header-border: #1E3A44;
+    --color-sheet: #050D12;
+    --color-sheet-fg: #E8F3F5;
+    --color-primary: #E8F3F5;
+    --color-primary-fg: #0A2433;
+    --color-plate-from: #0A5A64;
+    --color-plate-to: #5EE0D4;
+    --color-plate-scrim: rgba(7, 20, 26, 0.84);
+    --color-on-plate: #E8F3F5;
+    --color-badge-ring: #102A33;
+    --color-badge-text: #E8F3F5;
+    --color-badge-disc: #0A1C24;
+    --color-badge-stroke: #4EC9C0;
+    --color-focus: #6FE0D6;
+    --color-danger: #FFB4B4;
+    --color-status-ok: #7DDBA3;
+    --color-status-missing: #FFC857;
+    --color-status-error: #FFB4B4;
+    --shadow-badge: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(78, 201, 192, 0.35);
+    --shadow-header: 0 1px 0 rgba(0, 0, 0, 0.35);
+    --plate-photo-filter: grayscale(1) contrast(1.2) brightness(0.82);
+  }
+}
+
+/* Dark — explicit choice wins over the system */
+[data-theme="dark"] {
   color-scheme: dark;
+  --color-bg: #07141A;
+  --color-bg-elevated: #0C1E28;
+  --color-fg: #E8F3F5;
+  --color-fg-muted: #A8C2CA;
+  --color-lede: #C5D6DC;
+  --color-accent: #4EC9C0;
+  --color-accent-bright: #6FE0D6;
+  --color-border: #1E3A44;
+  --color-border-strong: #C5D6DC;
+  --color-sun: #FFC857;
+  --color-header-bg: rgba(7, 20, 26, 0.92);
+  --color-header-border: #1E3A44;
+  --color-sheet: #050D12;
+  --color-sheet-fg: #E8F3F5;
+  --color-primary: #E8F3F5;
+  --color-primary-fg: #0A2433;
+  --color-plate-from: #0A5A64;
+  --color-plate-to: #5EE0D4;
+  --color-plate-scrim: rgba(7, 20, 26, 0.84);
+  --color-on-plate: #E8F3F5;
+  --color-badge-ring: #102A33;
+  --color-badge-text: #E8F3F5;
+  --color-badge-disc: #0A1C24;
+  --color-badge-stroke: #4EC9C0;
+  --color-focus: #6FE0D6;
+  --color-danger: #FFB4B4;
+  --color-status-ok: #7DDBA3;
+  --color-status-missing: #FFC857;
+  --color-status-error: #FFB4B4;
+  --shadow-badge: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(78, 201, 192, 0.35);
+  --shadow-header: 0 1px 0 rgba(0, 0, 0, 0.35);
+  --plate-photo-filter: grayscale(1) contrast(1.2) brightness(0.82);
 }
